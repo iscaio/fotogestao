@@ -1,0 +1,61 @@
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: fotogestao-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - fotogestao-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+ 
+  api:
+    build: ./api
+    container_name: fotogestao-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_PUBLIC_KEY: file:/app/keys/app.pub
+      JWT_PRIVATE_KEY: file:/app/keys/app.key
+      JWT_EXPIRACAO_HORAS: ${JWT_EXPIRACAO_HORAS}
+      CORS_ORIGEM: ${CORS_ORIGEM}
+      EMPRESA_NOME_FANTASIA: ${EMPRESA_NOME_FANTASIA}
+      EMPRESA_RESPONSAVEL: ${EMPRESA_RESPONSAVEL}
+      EMPRESA_CNPJ: ${EMPRESA_CNPJ}
+      EMPRESA_ENDERECO: ${EMPRESA_ENDERECO}
+      EMPRESA_CIDADE: ${EMPRESA_CIDADE}
+      EMPRESA_EMAIL: ${EMPRESA_EMAIL}
+      EMPRESA_SITE: ${EMPRESA_SITE}
+      EMPRESA_FORO: ${EMPRESA_FORO}
+    volumes:
+      - ./api/keys:/app/keys:ro
+    ports:
+      - "8080:8080"
+
+  # front:
+  #   build: ./front
+  #   container_name: fotogestao-front
+  #   restart: unless-stopped
+  #   depends_on:
+  #     - api
+  #   ports:
+  #     - "4200:80"
+
+volumes:
+  fotogestao-data:
