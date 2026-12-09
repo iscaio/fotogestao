@@ -1,5 +1,4 @@
 services:
-
   postgres:
     image: postgres:16
     container_name: fotogestao-db
@@ -9,7 +8,7 @@ services:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "5432:5432"
+      - "${DB_PORT}:5432"
     volumes:
       - fotogestao-data:/var/lib/postgresql/data
     healthcheck:
@@ -18,7 +17,6 @@ services:
       timeout: 3s
       retries: 10
 
- 
   api:
     build: ./api
     container_name: fotogestao-api
@@ -28,6 +26,7 @@ services:
         condition: service_healthy
     environment:
       DB_HOST: postgres
+      DB_PORT: 5432
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -47,15 +46,6 @@ services:
       - ./api/keys:/app/keys:ro
     ports:
       - "8080:8080"
-
-  # front:
-  #   build: ./front
-  #   container_name: fotogestao-front
-  #   restart: unless-stopped
-  #   depends_on:
-  #     - api
-  #   ports:
-  #     - "4200:80"
 
 volumes:
   fotogestao-data:
