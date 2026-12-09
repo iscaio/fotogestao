@@ -1,0 +1,7 @@
+target/
+.env
+keys/
+scripts/admin.sql
+.idea/
+.vscode/
+*.iml

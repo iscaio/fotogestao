@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: fotogestao
+
+  config:
+    import: "optional:file:../.env[.properties]"
+
+  datasource:
+    url: "jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME}"
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+jwt:
+  public:
+    key: ${JWT_PUBLIC_KEY}
+  private:
+    key: ${JWT_PRIVATE_KEY}
+
+api:
+  jwt:
+    expiracao-horas: ${JWT_EXPIRACAO_HORAS:8}
+  cors:
+    origem: "${CORS_ORIGEM:http://localhost:4200}"
+
+empresa:
+  nome-fantasia: ${EMPRESA_NOME_FANTASIA}
+  responsavel: ${EMPRESA_RESPONSAVEL}
+  cnpj: ${EMPRESA_CNPJ}
+  endereco: ${EMPRESA_ENDERECO}
+  cidade: ${EMPRESA_CIDADE}
+  email: ${EMPRESA_EMAIL}
+  site: ${EMPRESA_SITE}
+  foro: ${EMPRESA_FORO}
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
