@@ -1,3 +1,28 @@
-spring:
-  application:
-    name: fotogestao
+spring.application.name=fotogestao
+spring.config.import=optional:file:../.env[.properties]
+
+spring.datasource.url=jdbc:postgresql://${DB_HOST:localhost}:5432/${DB_NAME}
+spring.datasource.username=${DB_USER}
+spring.datasource.password=${DB_PASSWORD}
+
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.open-in-view=false
+
+spring.flyway.enabled=true
+
+jwt.public.key=${JWT_PUBLIC_KEY}
+jwt.private.key=${JWT_PRIVATE_KEY}
+api.jwt.expiracao-horas=${JWT_EXPIRACAO_HORAS:8}
+api.cors.origem=${CORS_ORIGEM:http://localhost:4200}
+
+empresa.nome-fantasia=${EMPRESA_NOME_FANTASIA}
+empresa.responsavel=${EMPRESA_RESPONSAVEL}
+empresa.cnpj=${EMPRESA_CNPJ}
+empresa.endereco=${EMPRESA_ENDERECO}
+empresa.cidade=${EMPRESA_CIDADE}
+empresa.email=${EMPRESA_EMAIL}
+empresa.site=${EMPRESA_SITE}
+empresa.foro=${EMPRESA_FORO}
+
+server.error.include-stacktrace=never
+server.error.include-message=never
